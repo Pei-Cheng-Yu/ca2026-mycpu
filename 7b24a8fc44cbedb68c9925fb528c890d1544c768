@@ -1,0 +1,42 @@
+{
+ "schema": 2,
+ "student": "F74121149",
+ "email": "seansean988@gmail.com",
+ "head": "7b24a8fc44cbedb68c9925fb528c890d1544c768",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "581e23364a8b958799c4ddc2794ddef21ee6c980a9a7b7a1ef669efd633c4059",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 372,
+   "exercise": "3.3",
+   "quote": "  io.irq.wake := irq_bit.orR",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "this line decide whether the CPU can wake up from WFI when interrupt is pending and enabled, and it matters in the sak cycle, the signal io.irq.valid read it here"
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+   "line": 112,
+   "exercise": "2.1",
+   "quote": "    switch(io.m.rd_source) {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Taking mul x5, x6, x7 when x6=6 x7=7 the switch will choose ResultSource.Mul, and the io.result should take the value 42 from multiplier.io.result.\nFrom some of test in T2ExecuteSpec should fail, for \"give every product in the cycle of the insect(...), without the mul branch the switch never route mulitplier.io.result to io.result. the multiplier do calculate the result however it will fail to route the value to io..result"
+  }
+ ],
+ "answered_at": "2026-12-20T00:16:56+0800"
+}
