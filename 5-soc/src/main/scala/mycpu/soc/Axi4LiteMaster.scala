@@ -111,11 +111,11 @@ class Axi4LiteMaster(holdsRequest: Boolean = false, mutant: Option[String] = Non
   // low while `live` is low (AMBA AXI4-Lite spec §A3.2.1 and §A3.3.1; bootcamp 3.2_interlude
   // (Decoupled); handout §T5.1).
   io.axi.ar.valid := live && (start_read || ar_wait)
-  ar_wait := io.axi.ar.valid && !io.axi.ar.ready
+  ar_wait         := io.axi.ar.valid && !io.axi.ar.ready
   io.axi.aw.valid := live && (start_write || aw_wait)
-  aw_wait := io.axi.aw.valid && !io.axi.aw.ready
-  io.axi.w.valid := live && (start_write || w_wait)
-  w_wait := io.axi.w.valid && !io.axi.w.ready
+  aw_wait         := io.axi.aw.valid && !io.axi.aw.ready
+  io.axi.w.valid  := live && (start_write || w_wait)
+  w_wait          := io.axi.w.valid && !io.axi.w.ready
   if (mutant.contains("drop-awvalid")) when(!start_write)(io.axi.aw.valid := false.B)
 
   io.axi.r.ready := true.B
@@ -126,7 +126,7 @@ class Axi4LiteMaster(holdsRequest: Boolean = false, mutant: Option[String] = Non
   // channel is valid (`answered`). `error` tells the core that the access failed, for every
   // response code that means failure, on the channel that belongs to the transaction (AMBA
   // AXI4-Lite spec §A3.4.4, "Read and write response structure"; handout §T5.1).
-  val resp =  Mux(is_write, io.axi.b.bits.resp, io.axi.r.bits.resp)
+  val resp = Mux(is_write, io.axi.b.bits.resp, io.axi.r.bits.resp)
   io.core.resp.valid      := answered
   io.core.resp.bits.rdata := io.axi.r.bits.data
   io.core.resp.bits.error := (resp > 0.U)
