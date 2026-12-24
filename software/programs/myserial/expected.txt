@@ -1,0 +1,1 @@
+myserial: nonzero sum = 1
