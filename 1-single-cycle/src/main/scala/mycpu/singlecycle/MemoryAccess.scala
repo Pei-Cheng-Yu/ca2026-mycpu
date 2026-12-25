@@ -97,7 +97,8 @@ class MemoryAccess extends Module {
   io.access         := (io.load || io.store) && !io.misaligned
   val requesting = io.enable && io.access
   io.dmem.req.valid := requesting
-  io.done := !requesting || io.dmem.resp.valid
+  // The pipeline stops issuing a request once accepted, but still waits for its response.
+  io.done := !io.access || io.dmem.resp.valid
   val raw = Mux(io.store, io.store_data, read_bytes)
   io.access_data := raw
   switch(size) {
