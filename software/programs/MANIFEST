@@ -38,6 +38,7 @@ myhazard   user     T4
 myserial   privileged T4
 perf       privileged T3
 myperf     privileged T3
+mydevice   privileged T5
 vgatest    vga      T5
 nyancat    vga      T5
 qrcode-vga vga      T5
