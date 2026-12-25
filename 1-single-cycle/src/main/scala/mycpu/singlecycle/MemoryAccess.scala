@@ -95,8 +95,7 @@ class MemoryAccess extends Module {
   // `access_data` are as the header of this class describes them; `access_data` is taken before
   // any sign extension (`TrapRetire` in common/Sim.scala; bootcamp 5.4; handout §T1.4, §T1.5).
   io.access         := (io.load || io.store) && !io.misaligned
-  val requesting = io.enable && io.access
-  io.dmem.req.valid := requesting
+  io.dmem.req.valid := io.enable && io.access
   // The pipeline stops issuing a request once accepted, but still waits for its response.
   io.done := !io.access || io.dmem.resp.valid
   val raw = Mux(io.store, io.store_data, read_bytes)
