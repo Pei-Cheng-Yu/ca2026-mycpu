@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "F74121149",
+ "email": "seansean988@gmail.com",
+ "head": "a6421bb4dfa622e4002b5326915f79735f3038c1",
+ "base": "29877ad8b13fc121e172dab23052db74f171d260",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala"
+ ],
+ "change_sha256": "f5dc8852817f080005446ac3ff6ebd313f7f34f349c5518a5f77a55f6ba36db9",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 98,
+   "exercise": "1.6",
+   "quote": "  io.dmem.req.valid := io.enable && io.access",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When io.enable is true and bothy io.load and io.store are false io.access is false, so io.dmem.req.valid produces flase. If the line only check io.enable , the teat \"refuse a misaligned access without sending a request in T1MemoryAccessSpec will fail because a non-memory instruction would incorrectly issue a memory request"
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 100,
+   "exercise": "1.6",
+   "quote": "  io.done := !io.access || io.dmem.resp.valid",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "This line decide whether the memory operation is complete. If no memory access is required, io.done is true. Otherwise, it remains false until io.dmem.resp.valid becomes true. It matters in the same clock cycle. In T1 completes read it to determin wheter the instuction can finish"
+  }
+ ],
+ "answered_at": "2026-12-25T23:31:18+0800"
+}
